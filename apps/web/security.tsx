@@ -18,32 +18,57 @@ export function GithubLink() {
 
 export function Roadmap() {
   return (
-    <div className="panel security">
-      <section>
-        <h2>Available now</h2>
-        <p>
-          Create and validate merchant manifests, import public WooCommerce
-          products or local files, score readiness, sign documents and simulate
-          agent access. The SDK and CLI share the same validation engine.
-        </p>
-        <p>
-          The Autheo lab checks the testnet RPC, requests wallet access and
-          compares hashes locally. The registry prototype compiles locally.
-        </p>
-      </section>
-      <section>
-        <h2>Planned work</h2>
-        <p>
-          Additional storefront adapters, persistent signing identities, TheoID
-          and KYA credential verification, protocol routing for ACP, UCP, AP2
-          and x402, MCP tools and mission compliance checks.
-        </p>
-        <p>
-          Registry deployment and on-chain verification require separate testnet
-          work. Protocol declarations currently describe the merchant’s
-          capabilities.
-        </p>
-      </section>
+    <div className="roadmap">
+      <a
+        className="roadmapArt"
+        href="/roadmap.jpg"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Open the full-size THEONIC roadmap"
+      >
+        <img
+          src="/roadmap.jpg"
+          width="1280"
+          height="720"
+          alt="THEONIC roadmap with six connected phases"
+        />
+      </a>
+      <ol className="phases">
+        <li>Foundation &amp; MVP</li>
+        <li>Security &amp; Developer Tools</li>
+        <li>Merchant Integration</li>
+        <li>Agent Identity &amp; KYA</li>
+        <li>Cross-Protocol Commerce</li>
+        <li>Global Commerce Infrastructure</li>
+      </ol>
+      <div className="panel security">
+        <section>
+          <h2>Available now</h2>
+          <p>
+            Create and validate merchant manifests, import public WooCommerce
+            products or local files, score readiness, sign documents and
+            simulate agent access. The SDK and CLI share the same validation
+            engine.
+          </p>
+          <p>
+            The Autheo lab checks the testnet RPC, requests wallet access and
+            compares hashes locally. The registry prototype compiles locally.
+          </p>
+        </section>
+        <section>
+          <h2>Planned work</h2>
+          <p>
+            Shopify integration, automated manifest sync, persistent signing
+            identities, TheoID and KYA credential verification, protocol routing
+            for ACP, UCP, AP2 and x402, MCP tools and mission compliance checks.
+          </p>
+          <p>
+            Registry deployment and on-chain verification require separate
+            testnet work. Protocol declarations currently describe the
+            merchant’s capabilities.
+          </p>
+        </section>
+      </div>
     </div>
   );
 }

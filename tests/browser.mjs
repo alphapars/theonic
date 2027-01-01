@@ -43,6 +43,51 @@ try {
       await page.evaluate(() => document.documentElement.scrollWidth),
       width,
     );
+    const active = page.locator(".cards > a");
+    const planned = page.locator(".planned article");
+    assert.deepEqual(await active.locator("h3").allTextContents(), [
+      "Merchant Manifest Studio",
+      "Manifest Validator",
+      "Readiness Scanner",
+      "Signature Lab",
+      "E-Commerce Integrations",
+      "Agent Preview",
+      "Autheo Network Lab",
+      "Developer Docs",
+    ]);
+    assert.equal(await planned.count(), 7);
+    assert.deepEqual(await planned.locator("h3").allTextContents(), [
+      "Agent Identity & KYA",
+      "Cross-Protocol Router",
+      "MCP Integration",
+      "Merchant Trust Registry",
+      "Mission Compliance Reporting",
+      "Shopify Integration",
+      "Automated Manifest Sync",
+    ]);
+    assert.deepEqual(
+      await planned.locator(".soon").allTextContents(),
+      Array(7).fill("SØØN"),
+    );
+    assert.equal(
+      await planned.locator("a,button,[tabindex],[role=button]").count(),
+      0,
+    );
+    await planned.first().click();
+    assert.equal(new URL(page.url()).hash, "");
+    await page.locator(".planned a").click();
+    await page.locator(".roadmapArt img").waitFor();
+    await page.locator(".roadmapArt img").evaluate((img) => img.decode());
+    assert.equal(
+      await page.locator(".roadmapArt img").evaluate((img) => img.naturalWidth),
+      1280,
+    );
+    assert.equal(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+      width,
+    );
+    if (width <= 760) assert.ok(await page.locator(".phases").isVisible());
+    await page.goto("http://127.0.0.1:" + server.address().port + "/#home");
     for (const selector of ["header", "footer"]) {
       assert.equal(
         await page.locator(selector + " a.github").getAttribute("href"),
@@ -82,6 +127,7 @@ try {
     await page.getByText("Validate", { exact: true }).click();
     await page.getByText("Valid manifest").waitFor();
     await page.getByRole("link", { name: "Dashboard", exact: true }).click();
+    assert.equal(await planned.count(), 7);
     await page.getByText("Sign", { exact: true }).click();
     await page.getByText("Sign manifest").click();
     await page.getByText("Verify signature").click();

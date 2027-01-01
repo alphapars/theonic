@@ -6,7 +6,7 @@ export const documentation: Record<string, string> = {
   changelog:
     "Version 0.1.0 introduces the merchant schema, studio, validator, readiness scanner, product imports, Ed25519 signatures, agent preview, TypeScript SDK, CLI and read-only Autheo testnet tools.",
   "Quick start":
-    "Open Manifest Studio. Load the fictional example or enter your store details. Separate multiple values with commas. Select Validate to identify missing fields. Review the JSON, sign it in Signature Lab, then download merchant.json.",
+    "Open Merchant Manifest Studio. Load the fictional example or enter your store details. Separate multiple values with commas. Select Validate to identify missing fields. Review the JSON, sign it in Signature Lab, then download merchant.json.",
   "Publish a manifest":
     "Serve the unsigned JSON at /.well-known/merchant.json over HTTPS with Content-Type application/json. Publish the signed envelope separately and distribute its public key through a trusted channel. Refresh the timestamp and signature whenever the data changes.",
   "Schema and policies":

@@ -170,7 +170,7 @@ nav button,
   background: #10161c;
   border: 1px solid var(--edge);
   border-radius: 12px;
-  width: 240px;
+  width: 280px;
   padding: 8px;
   box-shadow: 0 10px 40px #0008;
 }
@@ -393,6 +393,7 @@ h2 {
   gap: 18px;
 }
 .cards > a,
+.cards > article,
 .panel {
   border: 1px solid var(--edge);
   background: linear-gradient(120deg, #15191ef5, #0c1015f5);
@@ -401,6 +402,66 @@ h2 {
 }
 .cards > a {
   transition: 0.2s;
+}
+.planned {
+  margin-top: 52px;
+}
+.planned article {
+  cursor: default;
+}
+.soon {
+  display: inline-block;
+  padding: 5px 10px;
+  font:
+    600 12px/1.25 "Inter Variable",
+    sans-serif;
+  letter-spacing: 0.12em;
+  color: #ff9d28;
+  border: 1px solid #ff9d2840;
+  border-radius: 7px;
+  background: #ff94000d;
+  text-shadow: 0 0 10px #ff88005c;
+  box-shadow: 0 0 15px #ff88000b;
+}
+.roadmap {
+  max-width: 1060px;
+  margin: 0 auto;
+}
+.roadmapArt {
+  display: block;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid #ff9d2840;
+  margin-bottom: 28px;
+  box-shadow: 0 12px 44px #0006;
+}
+.roadmapArt img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: saturate(0.94) brightness(0.97) hue-rotate(4deg);
+}
+.phases {
+  display: none;
+  margin: 0 0 24px;
+  padding-left: 26px;
+  line-height: 1.7;
+}
+.phases li::marker {
+  color: var(--accent);
+  font-weight: 600;
+}
+@media (max-width: 760px) {
+  .roadmapArt {
+    border-radius: 12px;
+    margin-bottom: 18px;
+  }
+  .phases {
+    display: block;
+  }
+  .planned {
+    margin-top: 32px;
+  }
 }
 .cards > a:hover {
   border-color: #ff9d2877;
@@ -668,6 +729,7 @@ progress {
     gap: 12px;
   }
   .cards > a,
+  .cards > article,
   .panel {
     padding: 20px;
   }

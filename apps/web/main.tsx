@@ -9,6 +9,13 @@ import {
   ScanLine,
   Blocks,
   Fingerprint,
+  BadgeCheck,
+  Route,
+  Cable,
+  Database,
+  ClipboardCheck,
+  ShoppingBag,
+  RefreshCw,
   Bot,
   Network,
   Terminal,
@@ -46,13 +53,13 @@ import { Security, Roadmap, GithubLink } from "./security.js";
 const tools = [
   [
     "studio",
-    "Manifest Studio",
+    "Merchant Manifest Studio",
     FileJson2,
     "Create and export a machine-readable merchant manifest.",
   ],
   [
     "validator",
-    "Validator",
+    "Manifest Validator",
     ShieldCheck,
     "Check your manifest for schema errors and policy conflicts.",
   ],
@@ -63,16 +70,16 @@ const tools = [
     "Score your store’s readiness for autonomous agents.",
   ],
   [
-    "integrations",
-    "Integrations",
-    Blocks,
-    "Import product data from WooCommerce, JSON or CSV.",
-  ],
-  [
     "signature",
     "Signature Lab",
     Fingerprint,
     "Sign and verify manifests with Ed25519.",
+  ],
+  [
+    "integrations",
+    "E-Commerce Integrations",
+    Blocks,
+    "Import product data from WooCommerce, JSON or CSV.",
   ],
   [
     "preview",
@@ -91,6 +98,43 @@ const tools = [
     "Developer Docs",
     Terminal,
     "Build with the TypeScript SDK, CLI and JSON Schema.",
+  ],
+] as const;
+const plannedTools = [
+  [
+    "Agent Identity & KYA",
+    BadgeCheck,
+    "Check agent credentials, issuers and authorized scopes.",
+  ],
+  [
+    "Cross-Protocol Router",
+    Route,
+    "Match agent requests to compatible commerce protocols.",
+  ],
+  [
+    "MCP Integration",
+    Cable,
+    "Expose merchant data through Model Context Protocol tools.",
+  ],
+  [
+    "Merchant Trust Registry",
+    Database,
+    "Publish and look up merchant manifest hashes on Autheo.",
+  ],
+  [
+    "Mission Compliance Reporting",
+    ClipboardCheck,
+    "Compare agent actions with the limits of an assigned mission.",
+  ],
+  [
+    "Shopify Integration",
+    ShoppingBag,
+    "Import product and inventory data from Shopify stores.",
+  ],
+  [
+    "Automated Manifest Sync",
+    RefreshCw,
+    "Refresh manifest data when a storefront changes.",
   ],
 ] as const;
 const names: Record<string, string> = {
@@ -262,8 +306,8 @@ function Preview({ data, products }: { data: any; products: Product[] }) {
   if (!validateManifest(data).valid)
     return (
       <p>
-        Complete a valid manifest in <a href="#studio">Manifest Studio</a> or
-        load the example.
+        Complete a valid manifest in{" "}
+        <a href="#studio">Merchant Manifest Studio</a> or load the example.
       </p>
     );
   const result = previewAgentAccess(data, {
@@ -642,7 +686,7 @@ function App() {
                   );
                   set(
                     result.products.length +
-                      " products imported. Review the catalog in Manifest Studio.",
+                      " products imported. Review the catalog in Merchant Manifest Studio.",
                   );
                 })
               }
@@ -771,20 +815,46 @@ function Orb() {
 }
 function Cards() {
   return (
-    <div className="cards">
-      {tools.map(([id, name, Icon, description]) => (
-        <a key={id} href={"#" + id}>
-          <div className="cardtop">
-            <span>
-              <Icon size={25} strokeWidth={1.7} />
-            </span>
-            <ArrowUpRight size={19} />
-          </div>
-          <h3>{name}</h3>
-          <p>{description}</p>
-        </a>
-      ))}
-    </div>
+    <>
+      <div className="cards">
+        {tools.map(([id, name, Icon, description]) => (
+          <a key={id} href={"#" + id}>
+            <div className="cardtop">
+              <span>
+                <Icon size={25} strokeWidth={1.7} />
+              </span>
+              <ArrowUpRight size={19} />
+            </div>
+            <h3>{name}</h3>
+            <p>{description}</p>
+          </a>
+        ))}
+      </div>
+      <section className="planned" aria-labelledby="planned-heading">
+        <div className="title">
+          <h2 id="planned-heading">Planned tools</h2>
+          <a href="#roadmap">
+            View roadmap <ArrowRight size={16} />
+          </a>
+        </div>
+        <div className="cards">
+          {plannedTools.map(([name, Icon, description]) => (
+            <article key={name}>
+              <div className="cardtop">
+                <span>
+                  <Icon size={25} strokeWidth={1.7} />
+                </span>
+                <strong className="soon" aria-label="Coming soon">
+                  SØØN
+                </strong>
+              </div>
+              <h3>{name}</h3>
+              <p>{description}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+    </>
   );
 }
 function Home() {
@@ -817,7 +887,7 @@ function Home() {
       </section>
       <section className="toolkit">
         <div className="title">
-          <h2>Explore the toolkit</h2>
+          <h2>THEONIC Toolkit</h2>
           <a href="#dashboard">
             View dashboard <ArrowRight size={16} />
           </a>
