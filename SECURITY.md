@@ -16,4 +16,4 @@ The browser and CLI generate an ephemeral Ed25519 key pair per signing operation
 
 Use HTTPS, Node 24 and a modern browser. Keep credentials out of storefront URLs, manifests and logs. Verify signed imports against an independently trusted public key. Review timestamps and merchant claims before relying on them. Apply network egress restrictions and shared rate limits when operating the proxy at scale.
 
-Review [the threat model](THREAT_MODEL.md) and [release checks](https://theonic.vercel.app/#security) for current scope and limitations.
+Review [the threat model](THREAT_MODEL.md) and [release checks](https://theonic.xyz/#security) for current scope and limitations.

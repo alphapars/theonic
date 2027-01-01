@@ -1,6 +1,6 @@
 # THEONIC
 
-[Live site](https://theonic.vercel.app) · [Security & Transparency](https://theonic.vercel.app/#security) · [Test results](apps/web/public/test-results.json) · [Security policy](SECURITY.md) · [Threat model](THREAT_MODEL.md) · [Roadmap](ROADMAP.md)
+[Live site](https://theonic.xyz) · [Security & Transparency](https://theonic.xyz/#security) · [Test results](apps/web/public/test-results.json) · [Security policy](SECURITY.md) · [Threat model](THREAT_MODEL.md) · [Roadmap](ROADMAP.md)
 
 An MIT-licensed toolkit for merchant discovery in the Autheo ecosystem. The schema follows the [Merchant Agent Readiness Kit](https://www.autheo.com/docs/merchant-agent-readiness) v0.1 working draft. THEONIC adds local versioning, timestamps and access rules.
 
