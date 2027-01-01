@@ -1,0 +1,9 @@
+[
+  {
+    "id": "1",
+    "name": "Sample notebook",
+    "price": "12.00",
+    "currency": "USD",
+    "inStock": true
+  }
+]

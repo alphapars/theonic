@@ -1,0 +1,12 @@
+{
+  "identity": {
+    "merchantId": "did:web:example.com",
+    "displayName": "Example Goods",
+    "legalEntity": "Example Goods LLC",
+    "website": "https://example.com",
+    "contact": {
+      "email": "support@example.com"
+    },
+    "merchantCredentialRef": "did:web:example.com#merchant"
+  }
+}

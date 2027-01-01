@@ -1,0 +1,74 @@
+{
+  "version": "0.1",
+  "lastUpdated": "soon",
+  "identity": {
+    "merchantId": "did:web:example.com",
+    "displayName": "Example Goods",
+    "legalEntity": "Example Goods LLC",
+    "website": "http://example.com",
+    "contact": {
+      "email": "support@example.com"
+    },
+    "merchantCredentialRef": "did:web:example.com#merchant"
+  },
+  "policies": {
+    "returns": "https://example.com/returns",
+    "shipping": "https://example.com/shipping",
+    "shippingRegions": [
+      "US",
+      "CA"
+    ],
+    "privacy": "https://example.com/privacy",
+    "terms": "https://example.com/terms",
+    "disputes": "https://example.com/disputes",
+    "geoRestrictions": {
+      "allowed": [
+        "US",
+        "CA"
+      ],
+      "disallowed": []
+    }
+  },
+  "catalog": {
+    "catalogFeed": "https://example.com/products.json",
+    "feedFormat": "schema.org.product.v2",
+    "inventorySignal": "availability",
+    "updateCadence": "hourly"
+  },
+  "agentSupport": {
+    "acceptsKyaAgents": false,
+    "acceptedAgentProtocols": [
+      "acp.checkoutSession"
+    ],
+    "accessPolicy": {
+      "allowedActions": [
+        "browse",
+        "quote"
+      ],
+      "requiresKya": false
+    }
+  },
+  "paymentRoutes": {
+    "acceptedPaymentProtocols": [
+      "card.network.token"
+    ]
+  },
+  "settlementRails": {
+    "acceptedSettlementRails": [
+      "card.network"
+    ]
+  },
+  "compliance": {
+    "jurisdiction": "US-DE"
+  },
+  "trust": {
+    "attestations": [
+      "https://example.com/attestations"
+    ],
+    "auditLog": "https://example.com/audit"
+  },
+  "endpoints": {
+    "manifestUrl": "https://example.com/.well-known/merchant.json",
+    "checkoutEndpoint": "https://example.com/checkout"
+  }
+}

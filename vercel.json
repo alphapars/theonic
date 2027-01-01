@@ -1,0 +1,28 @@
+{
+  "framework": null,
+  "buildCommand": "npm run build && node dist/packages/cli/index.js schema > dist/site/schema.json",
+  "outputDirectory": "dist/site",
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://rpc.testnet.autheo.com; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'self'"
+        }
+      ]
+    }
+  ]
+}
