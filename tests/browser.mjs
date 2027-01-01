@@ -127,6 +127,7 @@ try {
     await page.getByText("Validate", { exact: true }).click();
     await page.getByText("Valid manifest").waitFor();
     await page.getByRole("link", { name: "Dashboard", exact: true }).click();
+    await planned.first().waitFor();
     assert.equal(await planned.count(), 7);
     await page.getByText("Sign", { exact: true }).click();
     await page.getByText("Sign manifest").click();
